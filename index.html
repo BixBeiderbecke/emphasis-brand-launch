@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emphasis Brand Positioning Launch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.js"></script>
+    <style>
+        :root {
+            --color-dark: #344a60;
+            --color-blue: #19a4de;
+            --color-yellow: #fab500;
+            --color-dark-blue: #118abd;
+            --color-light-grey: #f8fafc;
+            --color-grey: #666666;
+            --font-main: 'Poppins', sans-serif;
+            --shadow-sm: 0 2px 4px rgba(52, 74, 96, 0.1);
+            --shadow-md: 0 4px 12px rgba(52, 74, 96, 0.15);
+            --shadow-lg: 0 8px 24px rgba(52, 74, 96, 0.2);
+            --shadow-xl: 0 16px 48px rgba(52, 74, 96, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-dark);
+            line-height: 1.6;
+            background: linear-gradient(to bottom, #ffffff, #f8fafc);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #19a4de, #118abd);
+            box-shadow: 0 2px 20px rgba(52, 74, 96, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: linear-gradient(135deg, #118abd, #0d7aa6);
+            box-shadow: 0 4px 30px rgba(52, 74, 96, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-logo {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-brand:hover {
+            transform: translateX(5px);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+            opacity: 0.95;
+        }
+
+        .nav-menu li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-yellow);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            color: white;
+            opacity: 1;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-menu li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 70px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* Video Background */
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            object-fit: cover;
+        }
+
+        /* Semi-transparent overlay */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: 1;
+        }
+
+        /* Gradient overlay for more depth */
+        .hero-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(25, 164, 222, 0.4) 0%, 
+                rgba(17, 138, 189, 0.3) 50%,
+                rgba(250, 181, 0, 0.2) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--color-dark);
+            z-index: 3;
+            position: relative;
+            animation: fadeInUp 1s ease;
+            padding: 2rem;
+            max-width: 1000px;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            color: var(--color-dark);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            font-weight: 400;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--color-dark);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-yellow), var(--color-yellow));
+            color: var(--color-dark);
+            box-shadow: 0 4px 15px rgba(250, 181, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(250, 181, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--color-blue), var(--color-dark-blue));
+            color: white;
+            box-shadow: 0 4px 15px rgba(25, 164, 222, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(25, 164, 222, 0.4);
+        }
+
+        /* Floating shapes in hero */
+        .floating-shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            top: 10%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            top: 60%;
+            right: 10%;
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+            animation-delay: 5s;
+        }
+
+        .shape-3 {
+            bottom: 10%;
+            left: 20%;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%;
+            animation-delay: 10s;
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--color-dark);
+            position: relative;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-blue), var(--color-yellow));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark-blue);
+        }
+
+        .section-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-grey);
+            line-height: 1.8;
+        }
+
+        /* Market Shift Section */
+        .market-shift {
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .market-shift::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(25, 164, 222, 0.05), transparent);
+            border-radius: 50%;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            height: 400px;
+        }
+
+        /* Opportunity Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .opportunity-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .opportunity-card:nth-child(1) { animation-delay: 0.1s; }
+        .opportunity-card:nth-child(2) { animation-delay: 0.2s; }
+        .opportunity-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .opportunity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-blue), var(--color-yellow));
+        }
+
+        .opportunity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, rgba(25, 164, 222, 0.1), rgba(250, 181, 0, 0.1));
+            border-radius: 20px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+        }
+
+        .card-text {
+            font-size: 1rem;
+            color: var(--color-grey);
+            line-height: 1.7;
+        }
+
+        /* Value Proposition */
+        .value-proposition {
+            background: linear-gradient(135deg, #f8fafc, white);
+            position: relative;
+        }
+
+        .full-version {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            position: relative;
+            border-left: 4px solid var(--color-blue);
+        }
+
+        .short-version {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .short-version blockquote {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--color-dark-blue);
+            position: relative;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(25, 164, 222, 0.05), rgba(250, 181, 0, 0.05));
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Differentiators */
+        .differentiators {
+            background: white;
+        }
+
+        .diff-card {
+            background: linear-gradient(135deg, white, #f8fafc);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .diff-card:nth-child(1) { animation-delay: 0.1s; }
+        .diff-card:nth-child(2) { animation-delay: 0.2s; }
+        .diff-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .diff-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-blue);
+        }
+
+        /* What We Do Section */
+        .what-we-do {
+            background: linear-gradient(135deg, #f8fafc, white);
+        }
+
+        .text-block {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .text-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(25, 164, 222, 0.02), rgba(250, 181, 0, 0.02));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .text-block:hover::before {
+            opacity: 1;
+        }
+
+        .text-block:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Communication List */
+        .all-communication {
+            background: white;
+            overflow: hidden;
+        }
+
+        .communication-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .comm-item {
+            background: linear-gradient(135deg, white, #f8fafc);
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--color-blue);
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+            box-shadow: var(--shadow-sm);
+            font-size: 1.1rem;
+            color: var(--color-dark);
+        }
+
+        .comm-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .comm-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(10px);
+            border-left-color: var(--color-yellow);
+        }
+
+        /* Themes Accordion */
+        .themes {
+            background: linear-gradient(135deg, #f8fafc, white);
+        }
+
+        .accordion {
+            max-width: 900px;
+            margin: 3rem auto;
+        }
+
+        .accordion-item {
+            margin-bottom: 1rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item.active {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .accordion-header {
+            width: 100%;
+            background: linear-gradient(135deg, white, #f8fafc);
+            color: var(--color-dark);
+            padding: 1.5rem 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .accordion-header::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            transition: transform 0.3s ease;
+            color: var(--color-blue);
+        }
+
+        .accordion-item.active .accordion-header::after {
+            transform: rotate(180deg);
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(135deg, var(--color-blue), var(--color-dark-blue));
+            color: white;
+        }
+
+        .accordion-header:hover::after {
+            color: white;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: white;
+            padding: 0 2rem;
+        }
+
+        .accordion-content p {
+            padding: 1.5rem 0;
+            color: var(--color-grey);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+        }
+
+        /* Closing Section */
+        .closing {
+            background: linear-gradient(135deg, var(--color-dark), var(--color-dark-blue));
+            color: white;
+            text-align: center;
+            padding: 6rem 0;
+        }
+
+        .closing .section-title {
+            color: white;
+        }
+
+        .closing .section-text {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 2rem auto;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(20px) rotate(-5deg); }
+        }
+
+        /* Responsive */
+                    @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #19a4de, #118abd);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 4px 30px rgba(52, 74, 96, 0.3);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li a {
+                color: white;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#hero" class="nav-brand">
+                <img src="logotranspbg-300x119.png" alt="Emphasis" class="nav-logo">
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#market-shift">Why Change</a></li>
+                <li><a href="#value-proposition">Value Proposition</a></li>
+                <li><a href="#differentiators">Differentiators</a></li>
+                <li><a href="#themes">Themes</a></li>
+                <li><a href="#closing">Summary</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <!-- Video Background -->
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="hero-video.mp4" type="video/mp4">
+            <!-- Fallback for browsers that don't support video -->
+            Your browser does not support the video tag.
+        </video>
+        
+        <!-- Semi-transparent white overlay -->
+        <div class="hero-overlay"></div>
+        
+        <!-- Optional gradient overlay for brand colors -->
+        <div class="hero-gradient"></div>
+        
+        <!-- Content -->
+        <div class="hero-content">
+            <h1 class="hero-title">Build high-performing cultures through<br>AI-enhanced, human-centred communication</h1>
+            <p class="hero-subtitle">Join us as we expand from writing skills to comprehensive communication excellence</p>
+            <a href="#market-shift" class="btn btn-primary">Start the Journey</a>
+        </div>
+    </section>
+
+    <!-- Market Shift Section -->
+    <section id="market-shift" class="section market-shift">
+        <div class="container">
+            <h2 class="section-title">Training Demand is Changing Fast</h2>
+            <div class="grid-2">
+                <div class="text-column">
+                    <p class="section-text">The market for professional development is undergoing a seismic shift. AI training dominates search interest, while traditional business writing training barely registers. This isn't just a trend – it's a fundamental realignment of what organizations need.</p>
+                    <p class="section-text">Communication has become the critical skill that determines organizational success. It's no longer about perfect grammar or formatting – it's about driving decisions, aligning teams, and building the relationships that make everything else possible.</p>
+                    <p class="section-text">Staying narrow means missing the opportunity to transform how organizations operate. The companies that thrive will be those that master communication as a strategic lever, not just a soft skill.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendsChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="opportunity">
+                <h3 class="section-subtitle" style="text-align: center; margin-top: 4rem;">What Happens If We Get This Right?</h3>
+                <div class="cards-grid">
+                    <div class="opportunity-card">
+                        <div class="icon">
+                            <i class="fas fa-rocket" style="color: var(--color-yellow);"></i>
+                        </div>
+                        <h4 class="card-title">Higher-Value Work</h4>
+                        <p class="card-text">Move from fixing commas to transforming cultures. Partner with leaders on strategy, not just syntax. Command premium fees for creating lasting organizational change.</p>
+                    </div>
+                    <div class="opportunity-card">
+                        <div class="icon">
+                            <i class="fas fa-handshake" style="color: var(--color-blue);"></i>
+                        </div>
+                        <h4 class="card-title">Stronger Relationships</h4>
+                        <p class="card-text">Become trusted advisors, not just trainers. Build partnerships that span years, not days. Create connections that drive real transformation.</p>
+                    </div>
+                    <div class="opportunity-card">
+                        <div class="icon">
+                            <i class="fas fa-eye" style="color: var(--color-dark-blue);"></i>
+                        </div>
+                        <h4 class="card-title">Visible Impact</h4>
+                        <p class="card-text">See your work drive measurable business outcomes. Watch teams transform their performance. Build a legacy of organizational excellence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition Section -->
+    <section id="value-proposition" class="section value-proposition">
+        <div class="container">
+            <h2 class="section-title">Our Value Proposition</h2>
+            <div class="full-version">
+                <p class="section-text">We empower leaders, teams and individuals to build high-performing cultures through communication that drives decisions, aligns teams and strengthens the relationships that make everything else possible. Unlike other providers, we offer personalised learning, based on our own diagnostics, delivered by highly experienced communication specialists.</p>
+            </div>
+            <div class="short-version">
+                <blockquote>We build high-performing cultures by teaching AI-enhanced, human-centred communication, using brain science and unique diagnostics.</blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- Differentiators Section -->
+    <section id="differentiators" class="section differentiators">
+        <div class="container">
+            <h2 class="section-title">Key Differentiators</h2>
+            <div class="cards-grid">
+                <div class="diff-card">
+                    <div class="icon">
+                        <i class="fas fa-brain" style="color: var(--color-blue);"></i>
+                    </div>
+                    <h4 class="card-title">Human-Centred Communication</h4>
+                    <p class="card-text">Others teach outdated corporate conventions or techniques based on hearsay, pseudoscience and wishful thinking. We teach you to write and speak based on how brains actually process information.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="icon">
+                        <i class="fas fa-chart-line" style="color: var(--color-dark-blue);"></i>
+                    </div>
+                    <h4 class="card-title">Evidence-Based Techniques</h4>
+                    <p class="card-text">Our methods are supported by neuroscience and psychology research on how humans really take in, process and react to information.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="icon">
+                        <i class="fas fa-chalkboard-user" style="color: var(--color-yellow);"></i>
+                    </div>
+                    <h4 class="card-title">Live Access to Expert Practitioners</h4>
+                    <p class="card-text">You get to work directly with specialists who know what works in practice and why.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section id="what-we-do" class="section what-we-do">
+        <div class="container">
+            <div class="grid-2">
+                <div class="text-block">
+                    <h3 class="section-subtitle">What We Do</h3>
+                    <p class="section-text">We empower leaders, teams and individuals to communicate with impact in the age of AI, to drive productivity, engagement and growth.</p>
+                    <p class="section-text">We help them use clear, effective and confident verbal and written communication to execute strategy, build culture and extend their influence.</p>
+                </div>
+                <div class="text-block">
+                    <h3 class="section-subtitle">Why It Matters</h3>
+                    <p class="section-text">We need to stop viewing communication as a soft skill (for which read 'optional' or 'nice to have'). The reality is that it's a strategic performance lever that determines who thrives and who merely survives.</p>
+                    <p class="section-text">Done well, it boosts productivity, strengthens leadership and keeps teams aligned during major change. It underpins success and becomes a real competitive advantage.</p>
+                    <p class="section-text">When communication works, people make the right decisions – in days not months. Teams align without endless meetings and execute strategy quickly and flawlessly.</p>
+                    <p class="section-text">Yet no individual or organisation can rise above the level of their communication. When it breaks down, so does everything else.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- It's All Communication Section -->
+    <section id="its-all-communication" class="section all-communication">
+        <div class="container">
+            <h2 class="section-title">It's All Communication</h2>
+            <ul class="communication-list">
+                <li class="comm-item">The brilliant initiative that still failed? Communication.</li>
+                <li class="comm-item">The promising project that went sideways? Communication.</li>
+                <li class="comm-item">The talented team who still can't deliver? Communication.</li>
+                <li class="comm-item">The dream client who walked away? Communication.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Themes Section -->
+    <section id="themes" class="section themes">
+        <div class="container">
+            <h2 class="section-title">Core Brand Themes</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">Communicate strategically</button>
+                    <div class="accordion-content">
+                        <p>Communication may be a 'soft' skill but it's far-from an optional, nice-to-have. It's the difference between strategies that die in PowerPoint and ones that transform organisations. Every organisational failure has communication at its root. The strategy that never landed. The change programme that failed once it hit resistance. The talent that walked away.
+
+Master communication and these problems start to solve themselves. You control how fast your organisation moves, how well it adapts and whether your best people stay or leave.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Think clearly</button>
+                    <div class="accordion-content">
+                        <p>Clear communication drives clear thinking. Try to explain a half-formed strategy and you'll quickly discover its flaws. Present a proposal and you'll soon find out if it actually makes sense. But wouldn't it be better if you found these things out sooner?
+
+We teach you to turn communication into your early warning system. Use writing to uncover fuzzy thinking and drive precision. Catch weak logic and poor assumptions before they waste time and money.
+
+This empowers leaders to think more rigorously, teams to solve problems faster and organisations to succeed thanks to better decisions.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Write mindfully</button>
+                    <div class="accordion-content">
+                        <p>Knowledge workers now spend almost half their working week (19 hours) on writing of one kind or another. Yet almost all communication training ignores this reality, focusing on presentations and meetings instead.
+
+Meanwhile, good ideas die in badly written proposals. Projects fail through unclear instructions. Relationships fracture over misread messages. Complaints escalate thanks to clumsy emails. Great ideas get suffocated by corporate waffle.
+
+Few people realise that writing is not a natural way to communicate. (We evolved over millions of years to speak and listen.) So most treat it as a basic skill, even though nothing could be further from the truth. They're oblivious to how the words they type create confusion, delay decisions or damage relationships.
+
+We teach a different way: how to write with intention, clarity and awareness of how human brains actually process text.
+
+Because when you change how you write, you change everything.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Transform human communication with AI</button>
+                    <div class="accordion-content">
+                        <p>We teach people to use AI not to replace human communication but to make it more powerful than ever.
+
+AI can transform how we communicate – or it can choke us with gigabytes of mindless content. The difference lies in how you use it. When many people use generative AI, they get it to do both their writing and their thinking for them. What they produce is not theirs but the mindless output of a bot.
+
+We teach a different approach: how to turn AI into a thinking partner that reveals your best ideas, tests how messages will land and helps you see through your reader's eyes. And all while massively boosting productivity. The goal isn't just to use AI to write faster but to communicate better, by making each interaction more human, not less.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Focus on humans</button>
+                    <div class="accordion-content">
+                        <p>AI can generate text, but it can't read a room, sense hesitation or know when to pick up the phone instead of sending another email. These human judgements determine whether communication actually works. We teach people to put their readers and listeners first – to anticipate reactions, address unspoken concerns and choose the right medium for the message. We empower them with insights from psychology and neuroscience. They discover how our brains actually process information, what triggers trust or resistance and why the same message lands differently with different people. They learn to communicate in ways that people will not just understand but respond to positively.
+
+We teach a different way: understanding how human brains actually process information, what triggers trust or resistance, and why the same message lands differently with different people.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing Section -->
+    <section id="closing" class="section closing">
+        <div class="container">
+            <h2 class="section-title">Bringing It All Together</h2>
+            <p class="section-text">Our value proposition drives our differentiators, which manifest through our core themes. Together, they create a comprehensive approach to communication that transforms organizations.</p>
+            <p class="section-text">How will you use this in your next client conversation or training session?</p>
+            <a href="#" class="btn btn-secondary">Visit the Brand Hub</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Emphasis. This site is for internal use only.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                // Smooth scrolling for navigation links
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        if (targetId && targetId !== '#') {
+                            const target = document.querySelector(targetId);
+                            if (target) {
+                                const offset = 80;
+                                const targetPosition = target.offsetTop - offset;
+                                window.scrollTo({
+                                    top: targetPosition,
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }
+                    });
+                });
+
+                // Mobile menu toggle
+                const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+                const navMenu = document.getElementById('navMenu');
+                if (mobileMenuToggle && navMenu) {
+                    mobileMenuToggle.addEventListener('click', () => {
+                        navMenu.classList.toggle('active');
+                        const icon = mobileMenuToggle.querySelector('i');
+                        if (icon) {
+                            icon.classList.toggle('fa-bars');
+                            icon.classList.toggle('fa-times');
+                        }
+                    });
+                }
+
+                // Navbar scroll effect
+                const navbar = document.querySelector('.navbar');
+                if (navbar) {
+                    window.addEventListener('scroll', () => {
+                        if (window.scrollY > 50) {
+                            navbar.classList.add('scrolled');
+                        } else {
+                            navbar.classList.remove('scrolled');
+                        }
+                    });
+                }
+
+                // Initialize Chart.js
+                const ctx = document.getElementById('trendsChart');
+                if (ctx && typeof Chart !== 'undefined') {
+                    const chartCtx = ctx.getContext('2d');
+                    if (chartCtx) {
+                        const data = {
+                            labels: ['AI Training', 'Leadership Training', 'Management Training', 'Communication Training', 'Business Writing Training'],
+                            datasets: [{
+                                label: 'Relative Search Interest',
+                                data: [90, 54, 45, 20, 5],
+                                backgroundColor: [
+                                    'rgba(250, 181, 0, 0.8)',
+                                    'rgba(25, 164, 222, 0.8)',
+                                    'rgba(17, 138, 189, 0.8)',
+                                    'rgba(52, 74, 96, 0.8)',
+                                    'rgba(102, 102, 102, 0.8)'
+                                ],
+                                borderColor: [
+                                    'rgba(250, 181, 0, 1)',
+                                    'rgba(25, 164, 222, 1)',
+                                    'rgba(17, 138, 189, 1)',
+                                    'rgba(52, 74, 96, 1)',
+                                    'rgba(102, 102, 102, 1)'
+                                ],
+                                borderWidth: 2,
+                                borderRadius: 8
+                            }]
+                        };
+
+                        new Chart(chartCtx, {
+                            type: 'bar',
+                            data: data,
+                            options: {
+                                indexAxis: 'y',
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: {
+                                    x: {
+                                        beginAtZero: true,
+                                        suggestedMax: 100,
+                                        grid: {
+                                            color: 'rgba(226, 232, 240, 0.5)',
+                                            drawBorder: false
+                                        },
+                                        ticks: {
+                                            font: {
+                                                family: 'Poppins',
+                                                weight: '500',
+                                                size: 12
+                                            },
+                                            color: '#344a60'
+                                        }
+                                    },
+                                    y: {
+                                        grid: {
+                                            display: false
+                                        },
+                                        ticks: {
+                                            font: {
+                                                family: 'Poppins',
+                                                size: 13,
+                                                weight: '600'
+                                            },
+                                            color: '#344a60',
+                                            padding: 10
+                                        }
+                                    }
+                                },
+                                plugins: {
+                                    legend: {
+                                        display: false
+                                    },
+                                    tooltip: {
+                                        backgroundColor: 'rgba(52, 74, 96, 0.95)',
+                                        titleFont: {
+                                            family: 'Poppins',
+                                            weight: '600',
+                                            size: 14
+                                        },
+                                        bodyFont: {
+                                            family: 'Poppins',
+                                            size: 13
+                                        },
+                                        bodySpacing: 8,
+                                        padding: 12,
+                                        cornerRadius: 8,
+                                        displayColors: false,
+                                        callbacks: {
+                                            label: function(context) {
+                                                return 'Search Interest: ' + context.parsed.x + '%';
+                                            }
+                                        }
+                                    }
+                                },
+                                animation: {
+                                    duration: 1500,
+                                    easing: 'easeOutQuart'
+                                }
+                            }
+                        });
+                    }
+                }
+
+                // IntersectionObserver for communication list items
+                if ('IntersectionObserver' in window) {
+                    const commItems = document.querySelectorAll('.comm-item');
+                    if (commItems.length > 0) {
+                        const observerOptions = {
+                            threshold: 0.1,
+                            rootMargin: '0px 0px -50px 0px'
+                        };
+
+                        const observer = new IntersectionObserver((entries) => {
+                            entries.forEach((entry) => {
+                                if (entry.isIntersecting) {
+                                    const allItems = Array.from(commItems);
+                                    const index = allItems.indexOf(entry.target);
+                                    setTimeout(() => {
+                                        entry.target.classList.add('visible');
+                                    }, index * 150);
+                                    observer.unobserve(entry.target);
+                                }
+                            });
+                        }, observerOptions);
+
+                        commItems.forEach(item => observer.observe(item));
+                    }
+                }
+
+                // Accordion functionality
+                const accordionHeaders = document.querySelectorAll('.accordion-header');
+                accordionHeaders.forEach(header => {
+                    header.addEventListener('click', () => {
+                        const item = header.parentElement;
+                        if (item) {
+                            const isActive = item.classList.contains('active');
+                            
+                            // Close all accordion items
+                            document.querySelectorAll('.accordion-item').forEach(accItem => {
+                                accItem.classList.remove('active');
+                            });
+                            
+                            // Toggle current item
+                            if (!isActive) {
+                                item.classList.add('active');
+                            }
+                        }
+                    });
+                });
+
+                // Animate cards on scroll
+                if ('IntersectionObserver' in window) {
+                    const animateOnScroll = () => {
+                        const elements = document.querySelectorAll('.opportunity-card, .diff-card');
+                        if (elements.length > 0) {
+                            const observerOptions = {
+                                threshold: 0.1,
+                                rootMargin: '0px 0px -100px 0px'
+                            };
+
+                            const scrollObserver = new IntersectionObserver((entries) => {
+                                entries.forEach(entry => {
+                                    if (entry.isIntersecting) {
+                                        entry.target.style.opacity = '1';
+                                        entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                                        scrollObserver.unobserve(entry.target);
+                                    }
+                                });
+                            }, observerOptions);
+
+                            elements.forEach(el => {
+                                if (el) {
+                                    el.style.opacity = '0';
+                                    scrollObserver.observe(el);
+                                }
+                            });
+                        }
+                    };
+
+                    animateOnScroll();
+                }
+
+                // Add parallax effect to hero shapes
+                const shapes = document.querySelectorAll('.floating-shape');
+                if (shapes.length > 0) {
+                    window.addEventListener('scroll', () => {
+                        const scrolled = window.pageYOffset;
+                        shapes.forEach((shape, index) => {
+                            if (shape) {
+                                const speed = 0.5 + (index * 0.2);
+                                shape.style.transform = `translateY(${scrolled * speed}px)`;
+                            }
+                        });
+                    });
+                }
+
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
